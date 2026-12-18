@@ -1,0 +1,5 @@
+{"lang":"en","badge":"GetContextRemaining","toolNameKey":"toolName.get_context_remaining"}
+{"lang":"zh","badge":"查询剩余上下文","toolNameKey":"toolName.get_context_remaining"}
+{"lang":"zh-TW","badge":"查詢剩餘上下文","toolNameKey":"toolName.get_context_remaining"}
+{"lang":"ru","badge":"Проверка оставшегося контекста","toolNameKey":"toolName.get_context_remaining"}
+{"lang":"ar","badge":"استعلام السياق المتبقي","toolNameKey":"toolName.get_context_remaining"}
