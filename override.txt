@@ -1,0 +1,24 @@
+## Context Usage
+
+Model: fixture-model  Context window: 200.0k tokens
+
+  Used                              40.0k tokens (20.0%)
+  Free                             127.0k tokens (63.5%)
+
+**Compaction thresholds**
+  Effective window:   180,000  (window − 20,000 reserve)
+  Warn threshold:     147,000
+  Auto threshold:     167,000
+  Hard threshold:     177,000
+  Current tier:       safe
+
+**Usage by category**
+  System prompt                       2.9k tokens (1.4%)
+  Built-in tools                         1 tokens (0.0%)
+  Instruction files                      0 tokens (0.0%)
+  Auto memory                            0 tokens (0.0%)
+  Skills                                68 tokens (0.0%)
+  Startup context                       21 tokens (0.0%)
+  Messages                           13.5k tokens (6.8%)
+
+*Run /context detail for per-item breakdown.*

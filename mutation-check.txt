@@ -1,0 +1,36 @@
+Mutation check of the image budget tests on PR 17321, head 224d5ffead
+Date: 2026-12-27 (UTC)
+
+Baseline, unmodified:
+  npx vitest run src/core/baseLlmClient.image-budget.test.ts   (packages/core)
+  Tests  14 passed (14)
+
+Each mutation was applied to the source files, the same test file was run,
+and the files were restored with `git checkout HEAD -- <files>` afterwards
+(the worktree was clean after each run).
+
+m1a - the candidate scoping removed alone: every image becomes a candidate
+      for the placeholder, not only one priced above the flat estimate
+      (compactionInputSlimming.ts, `if (above <= 0) return part;` dropped).
+  Tests  1 failed | 13 passed (14)
+  FAIL replaces only the image whose charge grew
+
+m1b - the flat-priced re-measurement removed alone: the request is rebuilt
+      whether or not it was too short under the flat pricing
+      (baseLlmClient.ts, `if (basePriced)` made unconditional).
+  Tests  1 failed | 13 passed (14)
+  FAIL keeps a request that was too short under the flat estimate as well
+
+m1c - both removed, which is the behaviour the review of Dec 25 saw.
+  Tests  3 failed | 11 passed (14)
+  FAIL keeps an image whose charge stayed at the flat estimate
+  FAIL keeps a request that was too short under the flat estimate as well
+  FAIL replaces only the image whose charge grew
+
+m2  - the rebuilt request no longer carries a limit of its own
+      (baseLlmClient.ts, `{ carryCeiling: true }` replaced by `{}`).
+  Tests  4 failed | 10 passed (14)
+  FAIL carries the ceiling onto the image-free request when the freed room is above it
+  FAIL carries the operator ceiling onto the Responses wire for the image-free request
+  FAIL keeps the rebuilt request within what the model can output
+  FAIL leaves a reasoning request as built when only a small ceiling makes it fit

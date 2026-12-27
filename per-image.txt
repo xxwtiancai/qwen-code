@@ -1,0 +1,11 @@
+Messages without any image: Messages                              36 tokens (0.0%)
+One image in the same conversation:
+  1920x1080 PNG                                  1013 tokens   row: Messages                            1.0k tokens (0.5%)
+  3840x2160 PNG                                  4050 tokens   row: Messages                            4.1k tokens (2.0%)
+  1280x720 JPEG                                   450 tokens   row: Messages                             486 tokens (0.2%)
+  640x480 WebP                                    258 tokens   row: Messages                             294 tokens (0.1%)
+  32x32 PNG                                       258 tokens   row: Messages                             294 tokens (0.1%)
+  800x600 GIF                                    1600 tokens   row: Messages                            1.6k tokens (0.8%)
+  bytes no parser accepts, labelled image/png    1600 tokens   row: Messages                            1.6k tokens (0.8%)
+  a PDF                                          1600 tokens   row: Messages                            1.6k tokens (0.8%)
+  the same 1920x1080 PNG returned by read_file   1013 tokens   row: Messages                            1.0k tokens (0.5%)

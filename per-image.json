@@ -1,0 +1,47 @@
+[
+  {
+    "name": "1920x1080 PNG",
+    "tokens": 1013,
+    "row": "Messages                            1.0k tokens (0.5%)"
+  },
+  {
+    "name": "3840x2160 PNG",
+    "tokens": 4050,
+    "row": "Messages                            4.1k tokens (2.0%)"
+  },
+  {
+    "name": "1280x720 JPEG",
+    "tokens": 450,
+    "row": "Messages                             486 tokens (0.2%)"
+  },
+  {
+    "name": "640x480 WebP",
+    "tokens": 258,
+    "row": "Messages                             294 tokens (0.1%)"
+  },
+  {
+    "name": "32x32 PNG",
+    "tokens": 258,
+    "row": "Messages                             294 tokens (0.1%)"
+  },
+  {
+    "name": "800x600 GIF",
+    "tokens": 1600,
+    "row": "Messages                            1.6k tokens (0.8%)"
+  },
+  {
+    "name": "bytes no parser accepts, labelled image/png",
+    "tokens": 1600,
+    "row": "Messages                            1.6k tokens (0.8%)"
+  },
+  {
+    "name": "a PDF",
+    "tokens": 1600,
+    "row": "Messages                            1.6k tokens (0.8%)"
+  },
+  {
+    "name": "the same 1920x1080 PNG returned by read_file",
+    "tokens": 1013,
+    "row": "Messages                            1.0k tokens (0.5%)"
+  }
+]
