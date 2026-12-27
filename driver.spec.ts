@@ -1,6 +1,7 @@
 // Temporary, not for commit: renders a get_context_remaining tool call in the
 // real Web Shell under each client language and saves screenshots (#17320).
-import { expect, test } from './utils/test';
+import { expect } from '@playwright/test';
+import { test } from './utils/test';
 import {
   assistantTextEvent,
   createWebShellDaemonScenario,
@@ -17,10 +18,15 @@ const output = [
   'Remaining window headroom: 636580 tokens (against the window; 636580 until the auto-compaction level)',
   'Auto-compaction level: 820000 tokens',
 ].join('\n');
+// The Web Shell carries tool labels in its two Chinese catalogs only; in ar,
+// ja and ru the label is the English one, which is the documented fallback.
 const cases = [
   ['en', 'GetContextRemaining'],
   ['zh-CN', '查询剩余上下文'],
   ['zh-TW', '查詢剩餘上下文'],
+  ['ru', 'GetContextRemaining'],
+  ['ja', 'GetContextRemaining'],
+  ['ar', 'GetContextRemaining'],
 ] as const;
 
 for (const [language, label] of cases) {
@@ -55,7 +61,9 @@ for (const [language, label] of cases) {
       }),
     ).toBeVisible();
     // A finished tool call starts folded into its step row; open it.
-    const steps = page.getByRole('button', { name: /展开步骤|展開步驟|xpand/ });
+    const steps = page.getByRole('button', {
+      name: /展开步骤|展開|xpand|Развернуть шаги|توسيع الخطوات/,
+    });
     await expect(steps).toHaveCount(1);
     await steps.click();
     const header = page.getByText(label, { exact: true }).first();
@@ -65,7 +73,9 @@ for (const [language, label] of cases) {
       .locator('xpath=ancestor::*[3]')
       .screenshot({ path: `${out}/${language}.tool.png` });
     // The raw wire name stays out of the header: only the label is shown.
-    await expect(page.getByText('get_context_remaining', { exact: true })).toHaveCount(0);
+    await expect(
+      page.getByText('get_context_remaining', { exact: true }),
+    ).toHaveCount(0);
     await testInfo.attach(`label-${language}`, {
       body: label,
       contentType: 'text/plain',

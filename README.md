@@ -1,10 +1,11 @@
-# pr-ui-verify evidence — QwenLM/qwen-code#17320, head c8426d2485
+# pr-ui-verify evidence — QwenLM/qwen-code#17320, head 9dbb001938
 
 Screenshots of the Web Shell step header for a `get_context_remaining` call
-(`crop-*.png` enlarged from `*.page.png`; `*.tool.png` is the header element),
-the output of the serve and CLI `localizeToolDisplayName` runs
-(`serve-labels.log`, `tui-labels.log`), and the drivers.
+in each of the six languages the Web Shell ships (`*.page.png` is the page,
+`*.tool.png` the header element), the Playwright list output
+(`web-shell-run.log`), the output of the serve `localizeToolDisplayName` run
+for the twelve locales the package ships (`label-probe.out`), and the drivers.
 
-Captured 2026-12-18 with the repository's own Playwright harness
+Captured 2026-12-27 with the repository's own Playwright harness
 (`driver.spec.ts`, Chromium, daemon stubbed by `client/e2e/utils/mockDaemon`)
-and `tsx` probes against the PR's tree.
+and a `tsx` probe against the PR's tree (`label-probe.mts`).

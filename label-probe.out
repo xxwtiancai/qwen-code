@@ -1,0 +1,12 @@
+{"lang":"en","wireName":"get_context_remaining","registryDisplayName":"GetContextRemaining","badge":"GetContextRemaining"}
+{"lang":"zh","wireName":"get_context_remaining","registryDisplayName":"GetContextRemaining","badge":"查询剩余上下文"}
+{"lang":"zh-TW","wireName":"get_context_remaining","registryDisplayName":"GetContextRemaining","badge":"查詢剩餘上下文"}
+{"lang":"ja","wireName":"get_context_remaining","registryDisplayName":"GetContextRemaining","badge":"GetContextRemaining"}
+{"lang":"ko","wireName":"get_context_remaining","registryDisplayName":"GetContextRemaining","badge":"남은 컨텍스트 확인"}
+{"lang":"ru","wireName":"get_context_remaining","registryDisplayName":"GetContextRemaining","badge":"Проверка оставшегося контекста"}
+{"lang":"ar","wireName":"get_context_remaining","registryDisplayName":"GetContextRemaining","badge":"استعلام السياق المتبقي"}
+{"lang":"ca","wireName":"get_context_remaining","registryDisplayName":"GetContextRemaining","badge":"Consulta el context restant"}
+{"lang":"es","wireName":"get_context_remaining","registryDisplayName":"GetContextRemaining","badge":"Consultar contexto restante"}
+{"lang":"de","wireName":"get_context_remaining","registryDisplayName":"GetContextRemaining","badge":"GetContextRemaining"}
+{"lang":"fr","wireName":"get_context_remaining","registryDisplayName":"GetContextRemaining","badge":"GetContextRemaining"}
+{"lang":"pt","wireName":"get_context_remaining","registryDisplayName":"GetContextRemaining","badge":"GetContextRemaining"}

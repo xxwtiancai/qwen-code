@@ -1,0 +1,13 @@
+[WebServer] [web-shell] no daemon is listening at http://127.0.0.1:4170; proxied daemon routes answer 502 until one is started (page-level E2E mocks are unaffected)
+[WebServer] [BABEL] Note: The code generator has deoptimised the styling of /Users/xiongweixiao/main/OpenSource/qwen-code/.worktrees/followup-b/packages/web-shell/client/App.tsx as it exceeds the max of 500KB.
+
+Running 6 tests using 1 worker
+
+  ✓  1 [chromium] › client/e2e/zz-ui-verify-17320.spec.ts:33:3 › get_context_remaining is labelled in en (3.6s)
+  ✓  2 [chromium] › client/e2e/zz-ui-verify-17320.spec.ts:33:3 › get_context_remaining is labelled in zh-CN (3.0s)
+  ✓  3 [chromium] › client/e2e/zz-ui-verify-17320.spec.ts:33:3 › get_context_remaining is labelled in zh-TW (2.7s)
+  ✓  4 [chromium] › client/e2e/zz-ui-verify-17320.spec.ts:33:3 › get_context_remaining is labelled in ru (3.0s)
+  ✓  5 [chromium] › client/e2e/zz-ui-verify-17320.spec.ts:33:3 › get_context_remaining is labelled in ja (3.0s)
+  ✓  6 [chromium] › client/e2e/zz-ui-verify-17320.spec.ts:33:3 › get_context_remaining is labelled in ar (3.0s)
+
+  6 passed (31.8s)
