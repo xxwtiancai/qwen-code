@@ -502,10 +502,15 @@ function formatLegacyRelevantAutoMemoryDoc(
     MAX_MEMORY_DESCRIPTION_CHARS,
   );
   const normalized = normalizeBody(doc.body);
+  // A four-byte character takes two UTF-16 units, so the cut can land inside
+  // one; the half it leaves is left out, as the field sanitizer does.
+  const kept = normalized
+    .slice(0, MAX_DOC_BODY_CHARS)
+    .replace(/[\uD800-\uDBFF]$/, '');
   const body =
     normalized.length <= MAX_DOC_BODY_CHARS
       ? normalized
-      : `${normalized.slice(0, MAX_DOC_BODY_CHARS).trimEnd()}\n\n> NOTE: Relevant memory truncated for prompt budget.`;
+      : `${kept.trimEnd()}\n\n> NOTE: Relevant memory truncated for prompt budget.`;
   const staleness = memoryFreshnessText(doc.mtimeMs);
   return [
     `### ${title} (${doc.relativePath || path.basename(doc.filePath)})`,

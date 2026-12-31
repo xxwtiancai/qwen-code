@@ -41,6 +41,11 @@ vi.mock('../telemetry/index.js', async (importOriginal) => ({
   logMemoryRecall: vi.fn(),
 }));
 
+const G_CLEF = '\u{1D11E}';
+// One half of a two-unit character on its own.
+const LONE_SURROGATE =
+  /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]/;
+
 function makeDoc(
   index: number,
   overrides: Partial<ScannedAutoMemoryDocument> = {},
@@ -98,6 +103,38 @@ describe('buildLegacyRelevantAutoMemoryPrompt description and prompt budgets', (
     expect(descriptionLine).not.toContain('TAIL_MARKER');
     expect(prompt.length).toBeLessThan(2_000);
   });
+
+  // The body of a legacy block is kept up to 1,200 UTF-16 units, and a
+  // four-byte character takes two of them, so the cut can land inside one.
+  it.each([
+    [
+      'backs the cut off a character it lands inside',
+      'a'.repeat(1_199) + G_CLEF + 'b'.repeat(30),
+      'a'.repeat(1_199),
+    ],
+    [
+      'keeps a character that ends exactly at the cut',
+      'a'.repeat(1_198) + G_CLEF + 'b'.repeat(30),
+      'a'.repeat(1_198) + G_CLEF,
+    ],
+    [
+      'leaves the cut where it is when a character starts exactly at it',
+      'a'.repeat(1_200) + G_CLEF + 'b'.repeat(30),
+      'a'.repeat(1_200),
+    ],
+  ])(
+    'cuts an oversized body whole at the character: %s',
+    (_name, body, kept) => {
+      const prompt = buildLegacyRelevantAutoMemoryPrompt([
+        makeDoc(1, { body }),
+      ]);
+      const start = prompt.indexOf('a'.repeat(1_197));
+      const end = prompt.indexOf('\n\n> NOTE: Relevant memory truncated');
+
+      expect(prompt.slice(start, end)).toBe(kept);
+      expect(prompt).not.toMatch(LONE_SURROGATE);
+    },
+  );
 
   it('enforces the overall prompt character budget and appends an omission notice', () => {
     const docs = Array.from({ length: 12 }, (_, index) =>
