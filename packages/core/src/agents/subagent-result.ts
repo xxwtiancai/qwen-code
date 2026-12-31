@@ -37,6 +37,29 @@ function findAnalysisCloseEnd(text: string, from: number): number {
   }
 }
 
+// A space the text has on both sides of a removed block would double up, so
+// the scan resumes past the second one.
+function skipDoubledSpace(result: string, text: string, index: number): number {
+  return result.endsWith(' ') && text[index] === ' ' ? index + 1 : index;
+}
+
+// Cuts a tag or block out and joins its two sides with one space at most: a
+// space either side already has is that space. Only the removal is joined,
+// so the spacing of the result's own text, such as indented code, stays.
+function cutOut(
+  result: string,
+  text: string,
+  index: number,
+  start: number,
+  end: number,
+): [string, number] {
+  result += text.slice(index, start);
+  if (result.endsWith(' ')) {
+    return text[end] === ' ' ? [result, end + 1] : [result, end];
+  }
+  return [text[end] === ' ' ? result : result + ' ', end];
+}
+
 function stripClosedAnalysisBlocks(text: string): string {
   const tagPattern = /<\/?analysis\b[^>]*>/gi;
   let result = '';
@@ -60,8 +83,7 @@ function stripClosedAnalysisBlocks(text: string): string {
     }
 
     if (isSelfClosingTag(tag)) {
-      result += text.slice(index, start) + ' ';
-      index = end;
+      [result, index] = cutOut(result, text, index, start, end);
       continue;
     }
 
@@ -72,15 +94,34 @@ function stripClosedAnalysisBlocks(text: string): string {
       continue;
     }
 
-    result += text.slice(index, start) + ' ';
-    index = closeEnd;
+    [result, index] = cutOut(result, text, index, start, closeEnd);
+  }
+}
+
+function stripSummaryTags(text: string): string {
+  const tagPattern = /<\/?summary\b[^>]*>/gi;
+  let result = '';
+  let index = 0;
+
+  while (true) {
+    tagPattern.lastIndex = index;
+    const match = tagPattern.exec(text);
+    if (!match) {
+      return result + text.slice(index);
+    }
+
+    [result, index] = cutOut(
+      result,
+      text,
+      index,
+      match.index,
+      match.index + match[0].length,
+    );
   }
 }
 
 function stripVisibleTags(text: string): string {
-  return stripClosedAnalysisBlocks(text)
-    .replace(/<\/?summary\b[^>]*>/gi, ' ')
-    .replace(/ {2,}/g, ' ');
+  return stripSummaryTags(stripClosedAnalysisBlocks(text));
 }
 
 function stripAnalysisOutsideSummary(text: string): string {
@@ -126,7 +167,7 @@ function stripAnalysisOutsideSummary(text: string): string {
 
     result += text.slice(index, start);
     if (isSelfClosingTag(tag)) {
-      index = end;
+      index = skipDoubledSpace(result, text, end);
       continue;
     }
 
@@ -138,6 +179,7 @@ function stripAnalysisOutsideSummary(text: string): string {
       const summaryIndex = rest.search(/<summary\b[^>]*>/i);
       index = summaryIndex === -1 ? text.length : end + summaryIndex;
     }
+    index = skipDoubledSpace(result, text, index);
   }
 }
 

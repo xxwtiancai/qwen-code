@@ -48,6 +48,20 @@ describe('toModelVisibleSubagentResult', () => {
     ],
     ['<summary>Done<analysis/>leaked</summary>', 'Done leaked'],
     ['literal </analysis> marker', 'literal </analysis> marker'],
+    // The spacing of the result's own text stays: the indentation of a list
+    // and of a code block inside a summary.
+    ['plan:\n  - a\n  - b', 'plan:\n  - a\n  - b'],
+    [
+      '<summary>\n```python\ndef f():\n    if x:\n        return 1\n```\n</summary>',
+      '```python\ndef f():\n    if x:\n        return 1\n```',
+    ],
+    // The two sides of a removed tag or block are joined by one space at
+    // most, whichever side already has one.
+    ['a <summary>b</summary> c', 'a b c'],
+    ['a <analysis>x</analysis> b', 'a b'],
+    ['a <analysis/> b', 'a b'],
+    ['<summary>b <analysis>x</analysis> y</summary>', 'b y'],
+    ['<summary>Done <analysis/> leaked</summary>', 'Done leaked'],
   ])('returns model-visible text for %j', (input, expected) => {
     expect(toModelVisibleSubagentResult(input)).toBe(expected);
   });
