@@ -344,6 +344,7 @@ export type {
 };
 import {
   getResumeTokenCounts,
+  resumeTokenCountsForModel,
   type ResumeTokenCounts,
 } from './session-resume-token-counts.js';
 export {
@@ -7553,11 +7554,13 @@ function collectReferencedFileHistoryBackupNames(
 
 /**
  * Replays stored UI telemetry events to rebuild metrics when resuming a session.
- * Also restores the last prompt token count from the best available source.
+ * Also restores the last prompt token count from the best available source,
+ * unless another model than `activeModel` took it.
  */
 export function replayUiTelemetryFromConversation(
   conversation: ConversationRecord,
   sessionId?: string,
+  activeModel?: string,
 ): ResumeTokenCounts | undefined {
   if (sessionId) {
     uiTelemetryService.resetSession(sessionId);
@@ -7578,7 +7581,10 @@ export function replayUiTelemetryFromConversation(
     }
   }
 
-  const resumeTokenCounts = getResumeTokenCounts(conversation);
+  const resumeTokenCounts = resumeTokenCountsForModel(
+    getResumeTokenCounts(conversation),
+    activeModel,
+  );
   if (resumeTokenCounts !== undefined) {
     uiTelemetryService.setLastPromptTokenCount(
       resumeTokenCounts.promptTokenCount,

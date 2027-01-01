@@ -238,6 +238,7 @@ import {
 import type { DeferredToolSummary } from '../tools/tool-registry.js';
 import { BuiltinAgentRegistry } from '../subagents/builtin-agents.js';
 import { replayUiTelemetryFromConversation } from '../services/sessionService.js';
+import { resumeTokenCountsForModel } from '../services/session-resume-token-counts.js';
 import { buildSessionHistoryFromConversation } from '../services/session-api-history.js';
 import { markApiHistoryDirectoryContext } from '../utils/api-history-metadata.js';
 import { reportError } from '../utils/errorReporting.js';
@@ -1072,8 +1073,11 @@ export class LlmClient {
       await this.restoreLoadedSkillsFromHistory(restoreRuntime.apiHistory);
       const chat = this.getChat();
       chat.setCompletedToolCallIds(restoreRuntime.completedToolCallIds);
-      if (restoreRuntime.resumeTokenCounts) {
-        const counts = restoreRuntime.resumeTokenCounts;
+      const counts = resumeTokenCountsForModel(
+        restoreRuntime.resumeTokenCounts,
+        this.config.getModel?.(),
+      );
+      if (counts) {
         uiTelemetryService.setLastPromptTokenCount(counts.promptTokenCount);
         chat.seedResumeTokenCounts(
           counts.promptTokenCount,
@@ -1086,6 +1090,7 @@ export class LlmClient {
       const resumeTokenCounts = replayUiTelemetryFromConversation(
         resumedSessionData.conversation,
         this.config.getSessionId(),
+        this.config.getModel?.(),
       );
       // Convert resumed session to API history format
       // Each ChatRecord's message field is already a Content object
